@@ -52,10 +52,56 @@ import moonEngraving from "./public/illustration/moon-engraving.jpg";
 import galaxyEngraving from "./public/illustration/galaxy-engraving.jpg";
 import readingBook from "./public/illustration/reading-book.jpg";
 
-
+// TicketDesk
+import tdDashboard from "./public/ticketdesk/admin-dashboard.png";
+import tdCreate from "./public/ticketdesk/create-ticket.png";
+import tdMyTickets from "./public/ticketdesk/my-tickets.png";
+import tdAllTickets from "./public/ticketdesk/all-tickets.png";
+import tdEdit from "./public/ticketdesk/edit-ticket.png";
 
 // 2. Website data
 
+
+const ticketDeskCover = `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(`
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700">
+  <rect width="1200" height="700" fill="#ece7e1"/>
+  <rect width="1200" height="76" fill="#391214"/>
+  <text x="52" y="49" fill="#ece7e1" font-family="Cormorant Garamond, Georgia, serif" font-size="34">TicketDesk</text>
+  <text x="1115" y="46" fill="#c0bab3" font-family="Arimo, Arial, sans-serif" font-size="14" text-anchor="end">SUPPORT WORKSPACE</text>
+  <rect x="34" y="105" width="1132" height="560" rx="5" fill="#f7f3ef" stroke="#c0bab3"/>
+  <rect x="34" y="105" width="205" height="560" fill="#52423d"/>
+  <text x="62" y="153" fill="#c0bab3" font-family="Arimo, Arial, sans-serif" font-size="13" letter-spacing="2">WORKSPACE</text>
+  <rect x="55" y="178" width="162" height="42" rx="3" fill="#391214"/>
+  <text x="78" y="205" fill="#ece7e1" font-family="Arimo, Arial, sans-serif" font-size="17">Overview</text>
+  <text x="78" y="262" fill="#ece7e1" font-family="Arimo, Arial, sans-serif" font-size="16">My Tickets</text>
+  <text x="78" y="307" fill="#ece7e1" font-family="Arimo, Arial, sans-serif" font-size="16">All Tickets</text>
+  <text x="78" y="352" fill="#ece7e1" font-family="Arimo, Arial, sans-serif" font-size="16">Profile</text>
+  <text x="278" y="159" fill="#201713" font-family="Cormorant Garamond, Georgia, serif" font-size="38">Support overview</text>
+  <text x="280" y="188" fill="#887d77" font-family="Arimo, Arial, sans-serif" font-size="15">Track requests and keep every issue moving.</text>
+  <rect x="280" y="218" width="250" height="105" rx="4" fill="#ffffff" stroke="#d9d2cb"/>
+  <rect x="548" y="218" width="250" height="105" rx="4" fill="#ffffff" stroke="#d9d2cb"/>
+  <rect x="816" y="218" width="320" height="105" rx="4" fill="#ffffff" stroke="#d9d2cb"/>
+  <text x="306" y="254" fill="#887d77" font-family="Arimo, Arial, sans-serif" font-size="14">OPEN TICKETS</text>
+  <text x="306" y="298" fill="#391214" font-family="Cormorant Garamond, Georgia, serif" font-size="42">—</text>
+  <text x="574" y="254" fill="#887d77" font-family="Arimo, Arial, sans-serif" font-size="14">IN PROGRESS</text>
+  <text x="574" y="298" fill="#391214" font-family="Cormorant Garamond, Georgia, serif" font-size="42">—</text>
+  <text x="842" y="254" fill="#887d77" font-family="Arimo, Arial, sans-serif" font-size="14">RESOLVED THIS WEEK</text>
+  <text x="842" y="298" fill="#391214" font-family="Cormorant Garamond, Georgia, serif" font-size="42">—</text>
+  <text x="280" y="375" fill="#201713" font-family="Cormorant Garamond, Georgia, serif" font-size="28">Recent tickets</text>
+  <rect x="280" y="395" width="856" height="42" fill="#d9d2cb"/>
+  <text x="302" y="422" fill="#52423d" font-family="Arimo, Arial, sans-serif" font-size="13">TICKET</text>
+  <text x="670" y="422" fill="#52423d" font-family="Arimo, Arial, sans-serif" font-size="13">CATEGORY</text>
+  <text x="860" y="422" fill="#52423d" font-family="Arimo, Arial, sans-serif" font-size="13">PRIORITY</text>
+  <text x="1010" y="422" fill="#52423d" font-family="Arimo, Arial, sans-serif" font-size="13">STATUS</text>
+  <g font-family="Arimo, Arial, sans-serif" font-size="15" fill="#201713">
+    <text x="302" y="472">Unable to access account</text><text x="670" y="472">IT Support</text><text x="860" y="472">High</text><text x="1010" y="472" fill="#391214">Open</text>
+    <text x="302" y="526">Request software installation</text><text x="670" y="526">Software</text><text x="860" y="526">Medium</text><text x="1010" y="526" fill="#52423d">In progress</text>
+    <text x="302" y="580">Printer connection issue</text><text x="670" y="580">Hardware</text><text x="860" y="580">Low</text><text x="1010" y="580" fill="#52634b">Resolved</text>
+  </g>
+  <path d="M280 490H1136M280 544H1136M280 598H1136" stroke="#d9d2cb"/>
+  <text x="600" y="647" fill="#887d77" font-family="Arimo, Arial, sans-serif" font-size="12" text-anchor="middle">ILLUSTRATIVE PROJECT PREVIEW</text>
+</svg>
+`)}`;
 
 const projects = [
   {
@@ -84,7 +130,16 @@ const projects = [
       "A UI/UX and visual branding project for Singapore Green Plan 2030, built around a soft botanical identity.",
     slug: "city-in-nature",
     cover: designHome
-  }
+  },
+{
+  id: 4,
+  title: "TicketDesk",
+  category: "Software Development",
+  description:
+    "A role-based support ticket management system that allows users to submit and track support requests while administrators manage ticket assignments and resolutions.",
+  slug: "ticketdesk",
+  cover: tdDashboard
+}
 ];
 
 const techGroups = [
@@ -261,7 +316,22 @@ function Footer() {
             aria-label={item.name}
             title={item.name}
           >
-            <img src={item.icon} alt="" />
+            {item.name === "LinkedIn" ? (
+              <svg
+                className="linkedin-mark"
+                viewBox="0 0 24 24"
+                role="img"
+                aria-label="LinkedIn"
+              >
+                <rect width="24" height="24" rx="4" fill="#0A66C2" />
+                <path
+                  fill="#FFFFFF"
+                  d="M6.5 8.1a1.65 1.65 0 1 0 0-3.3 1.65 1.65 0 0 0 0 3.3ZM5.1 9.4h2.8v9.5H5.1V9.4Zm4.6 0h2.7v1.3h.04c.38-.72 1.3-1.48 2.68-1.48 2.87 0 3.4 1.89 3.4 4.35v5.33h-2.82v-4.73c0-1.13-.02-2.58-1.57-2.58-1.57 0-1.81 1.23-1.81 2.5v4.81H9.7V9.4Z"
+                />
+              </svg>
+            ) : (
+              <img src={item.icon} alt="" />
+            )}
           </a>
         ))}
       </div>
@@ -542,8 +612,64 @@ function FilmStrip({ items, asLinks = true }) {
   );
 }
 
+function RobotChatButton({ onClick, isOpen }) {
+  return (
+    <button
+      type="button"
+      className={`robot-chat-launcher ${isOpen ? "is-open" : ""}`}
+      onClick={onClick}
+      aria-label={isOpen ? "Close portfolio chatbot" : "Open portfolio chatbot"}
+      title="Chat with my portfolio assistant"
+    >
+      <span className="robot-chat-medallion" aria-hidden="true">
+        <svg viewBox="0 0 72 72" role="presentation">
+          <circle cx="36" cy="36" r="32" className="robot-medallion-outer" />
+          <circle cx="36" cy="36" r="27" className="robot-medallion-inner" />
+          <path d="M36 12V19" className="robot-line" />
+          <circle cx="36" cy="10" r="3.2" className="robot-antenna" />
+          <path d="M18 30H13V43H18M54 30H59V43H54" className="robot-ear" />
+          <rect x="19" y="22" width="34" height="31" rx="8" className="robot-head" />
+          <path d="M26 35H27M45 35H46" className="robot-eye" />
+          <path d="M29 43Q36 48 43 43" className="robot-mouth" />
+          <path d="M29 54V59M43 54V59M25 60H47" className="robot-neck" />
+          <path d="M17 18L19 14L21 18L25 20L21 22L19 26L17 22L13 20Z" className="robot-star" />
+          <path d="M54 53L55.5 50L57 53L60 54.5L57 56L55.5 59L54 56L51 54.5Z" className="robot-star" />
+        </svg>
+      </span>
+      <span className="robot-chat-label">CHAT</span>
+    </button>
+  );
+}
+
 function Home() {
-  const [chatOpen, setChatOpen] = useState(false);
+  const [typedTitle, setTypedTitle] = useState("");
+
+  useEffect(() => {
+    const title = "Welcome to My Portfolio";
+
+    if (
+      window.matchMedia &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      setTypedTitle(title);
+      return undefined;
+    }
+
+    let character = 0;
+    const typingTimer = window.setInterval(() => {
+      character += 1;
+      setTypedTitle(title.slice(0, character));
+
+      if (character >= title.length) {
+        window.clearInterval(typingTimer);
+      }
+    }, 90);
+
+    return () => window.clearInterval(typingTimer);
+  }, []);
+
+  const firstLine = typedTitle.slice(0, 13);
+  const secondLine = typedTitle.slice(14);
 
   return (
     <>
@@ -559,12 +685,21 @@ function Home() {
           />
           <FloatingArt src={lantern} className="hero-lantern" />
 
-          <p className="eyebrow">PERSONAL PORTFOLIO · 2026</p>
+          <p className="eyebrow hero-eyebrow">PERSONAL PORTFOLIO · 2026</p>
 
-          <h1>
-            <span className="outline-word">Welcome</span> to My
+          <h1 className="typewriter-title" aria-label="Welcome to My Portfolio">
+            <span className="typewriter-first-line">
+              <span className="outline-word">{firstLine.slice(0, 7)}</span>
+              {firstLine.slice(7)}
+              {typedTitle.length <= 13 && (
+                <span className="typewriter-caret" aria-hidden="true" />
+              )}
+            </span>
             <br />
-            <em>Portfolio</em>
+            <em>{secondLine}</em>
+            {typedTitle.length > 13 && (
+              <span className="typewriter-caret" aria-hidden="true" />
+            )}
           </h1>
 
           <p className="hero-copy">
@@ -573,17 +708,7 @@ function Home() {
             visually engaging.
           </p>
 
-          <div className="hero-actions">
-            <button
-              className="button button-dark"
-              onClick={() => setChatOpen(true)}
-            >
-              My Chatbot
-            </button>
-          </div>
         </section>
-
-        {chatOpen && <ChatPanel onClose={() => setChatOpen(false)} />}
 
         <section className="home-about section-dark">
           <div className="vintage-photo-wrap">
@@ -613,7 +738,7 @@ function Home() {
             <p className="eyebrow">SELECTED WORK</p>
             <h2>Recent Projects</h2>
             <p className="section-kicker">
-              Three projects, three different ways of combining technology and
+              Four projects, four different ways of combining technology and
               design.
             </p>
           </div>
@@ -830,7 +955,7 @@ function Portfolio() {
   const [category, setCategory] = useState("All");
   const [activeProject, setActiveProject] = useState(projects[0]);
 
-  const categories = ["All", "DevOps", "AI Automation", "Design"];
+  const categories = ["All", "DevOps", "AI Automation", "Design", "Software Development"];
   const visibleProjects =
     category === "All"
       ? projects
@@ -1036,7 +1161,9 @@ function ProjectHero({
   onOpen,
   tags,
   resourceUrl,
-  resourceLabel = "View project repository"
+  resourceLabel = "View project repository",
+  secondaryUrl,
+  secondaryLabel = "GitHub Repository"
 }) {
   return (
     <section className="detail-hero">
@@ -1052,6 +1179,16 @@ function ProjectHero({
             rel="noreferrer"
           >
             {resourceLabel} ↗
+          </a>
+        )}
+        {secondaryUrl && (
+          <a
+            className="project-resource-link"
+            href={secondaryUrl}
+            target="_blank"
+            rel="noreferrer"
+          >
+            {secondaryLabel} ↗
           </a>
         )}
 
@@ -1528,7 +1665,177 @@ function DesignProjectPage() {
 
 
  
-// 13. Contact page
+
+ // --------------------------------------------------
+ // Project 4 - TicketDesk
+ // --------------------------------------------------
+
+function TicketDeskProjectPage() {
+  const [lightbox, setLightbox] = useState(null);
+
+  const tags = [
+    "Node.js",
+    "Express.js",
+    "EJS",
+    "MySQL",
+    "Express Session",
+    "bcrypt",
+    "Multer",
+    "Render"
+  ];
+
+  return (
+    <>
+      <main className="project-detail-page vintage-paper">
+
+        {/* 1. Project Introduction */}
+        <ProjectHero
+          category="SOFTWARE DEVELOPMENT · TEAM PROJECT"
+          title="TicketDesk"
+          resourceUrl="https://c237-ca2-nulq.onrender.com/"
+          resourceLabel="Live Website"
+          tags={tags}
+          intro="TicketDesk is a web-based internal support ticket management system. It allows users to report technical issues, track their requests and monitor progress, while administrators manage, assign and resolve tickets through a centralised dashboard."
+          image={tdDashboard}
+          alt="TicketDesk admin dashboard"
+          onOpen={setLightbox}
+        />
+
+        {/* 2. Project Overview */}
+        <section className="project-notes">
+
+          <NoteCard
+            label="OBJECTIVE"
+            title="Structured Support Management"
+          >
+            Replace scattered support requests through emails and
+            chat messages with a centralised system that makes
+            ticket tracking, prioritisation and resolution easier.
+          </NoteCard>
+
+          <NoteCard
+            label="USER EXPERIENCE"
+            title="Two User Roles"
+          >
+            Regular users can submit and monitor their own tickets,
+            while administrators have access to all tickets and
+            additional management functions.
+          </NoteCard>
+
+          <NoteCard
+            label="MY CONTRIBUTION"
+            title="Authentication & Access Control"
+          >
+            I was responsible for user registration, login,
+            session management, password security and
+            role-based access control.
+          </NoteCard>
+
+        </section>
+
+        {/* 3. User Features */}
+        <SplitSection
+          image={tdCreate}
+          alt="TicketDesk create ticket form"
+          title="Create Support Tickets"
+          text="Users can report technical issues by providing a title, description, category and priority level. They can also attach a screenshot to help explain the problem. This keeps support requests organised and gives administrators the information needed to investigate each issue."
+          caption="New ticket submission"
+          onOpen={setLightbox}
+        />
+
+        <SplitSection
+          reverse
+          image={tdMyTickets}
+          alt="TicketDesk user ticket list"
+          title="Personal Ticket Tracking"
+          text="Users can view and manage their own submitted tickets. The page displays ticket IDs, descriptions and current statuses, allowing users to monitor progress. Search and filtering options also make it easier to find specific requests."
+          caption="My Tickets — user view"
+          onOpen={setLightbox}
+        />
+
+        {/* 4. Admin Features */}
+        <SplitSection
+          image={tdAllTickets}
+          alt="TicketDesk admin all tickets page"
+          title="Centralised Ticket Management"
+          text="Administrators can access tickets submitted by all users through one management page. Keyword search, status and priority filters, together with sorting options, help administrators identify and organise requests more efficiently."
+          caption="All Tickets — administrator view"
+          onOpen={setLightbox}
+        />
+
+        <SplitSection
+          reverse
+          image={tdEdit}
+          alt="TicketDesk edit ticket page"
+          title="Ticket Status & Assignment"
+          text="Administrators can update ticket details, change request statuses and assign tickets to responsible staff. This provides better visibility over ticket ownership and helps track requests from submission to resolution."
+          caption="Ticket editing and assignment"
+          onOpen={setLightbox}
+        />
+
+        {/* 5. My Technical Contribution */}
+        <section className="project-notes">
+
+          <NoteCard
+            label="AUTHENTICATION"
+            title="Secure User Accounts"
+          >
+            Registration and login allow users to access the system
+            with individual accounts. Passwords are hashed before
+            being stored, while session management maintains
+            authenticated user information between requests.
+          </NoteCard>
+
+          <NoteCard
+            label="ACCESS CONTROL"
+            title="Role-Based Permissions"
+          >
+            Different permissions are provided for regular users
+            and administrators. Protected routes check the
+            authenticated user's role before allowing access to
+            administrative functions.
+          </NoteCard>
+
+          <NoteCard
+            label="CHALLENGE & SOLUTION"
+            title="Protecting Admin Routes"
+          >
+            A challenge was that regular users could manually enter
+            the admin dashboard URL to access a protected page.
+            I implemented admin middleware to verify user roles
+            on the server side and redirect unauthorised users
+            back to the ticket page.
+          </NoteCard>
+
+        </section>
+
+        {/* 6. Project Resources */}
+        <section className="project-notes">
+          <NoteCard
+            label="PROJECT OUTCOME"
+            title="A Role-Based Support System"
+          >
+            TicketDesk brings ticket submission, tracking and
+            administrative management into one platform.
+            The project strengthened my understanding of
+            authentication, session handling and access control
+            in a full-stack web application.
+          </NoteCard>
+        </section>
+      </main>
+
+      <Lightbox
+        image={lightbox}
+        onClose={() => setLightbox(null)}
+      />
+
+      <Footer />
+    </>
+  );
+}
+
+
+// 14. Contact page
 
 
 function Contact() {
@@ -1688,6 +1995,8 @@ function Contact() {
  
 
 export default function App() {
+  const [chatOpen, setChatOpen] = useState(false);
+
   return (
     <div className="app">
       <Navbar />
@@ -1709,8 +2018,19 @@ export default function App() {
           path="/portfolio/city-in-nature"
           element={<DesignProjectPage />}
         />
+        <Route
+        path="/portfolio/ticketdesk"
+        element={<TicketDeskProjectPage />}
+        />
         <Route path="/contact" element={<Contact />} />
       </Routes>
+
+      {chatOpen && <ChatPanel onClose={() => setChatOpen(false)} />}
+
+      <RobotChatButton
+        onClick={() => setChatOpen((open) => !open)}
+        isOpen={chatOpen}
+      />
     </div>
   );
 }
