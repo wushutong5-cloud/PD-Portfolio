@@ -6,8 +6,8 @@ import "./styles.css";
 
 ReactDOM.createRoot(document.getElementById("root")).render(
   <React.StrictMode>
-    <HashRouter>
+    <BrowserRouter basename="/PD-Portfolio">
       <App />
-    </HashRouter>
+    </BrowserRouter>
   </React.StrictMode>
 );
